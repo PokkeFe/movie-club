@@ -1,0 +1,50 @@
+{
+  "name": "movie-club",
+  "version": "1.0.0",
+  "description": "Movie Ranking Website",
+  "main": "index.js",
+  "author": "PokkeFe",
+  "license": "MIT",
+  "dependencies": {
+    "@vendia/serverless-express": "^4.3.4",
+    "aws-sdk": "^2.874.0",
+    "cookie-parser": "^1.4.5",
+    "cors": "^2.8.5",
+    "express": "^4.17.1",
+    "express-rate-limit": "^5.2.6",
+    "mathjs": "^9.3.0",
+    "md5": "^2.3.0",
+    "nedb": "^1.8.0",
+    "nedb-promises": "^4.1.1",
+    "node-fetch": "^2.6.1",
+    "pug": "^3.0.2"
+  },
+  "devDependencies": {
+    "dotenv": "^8.2.0",
+    "npm-watch": "^0.9.0"
+  },
+  "watch": {
+    "run-local": {
+      "patterns": [
+        "*.js"
+      ],
+      "extensions": "js,env",
+      "ignore": [
+        "public",
+        "node_modules"
+      ]
+    },
+    "compile-client-views": {
+      "patterns": [
+        "views/client"
+      ],
+      "extensions": "pug"
+    }
+  },
+  "scripts": {
+    "watch-local": "npm-watch run-local",
+    "run-local": "node ./localserver.js",
+    "watch-client-views": "npm-watch compile-client-views",
+    "compile-client-views": "rm public/$S3RES/views/*.js & pug -c --name-after-file -o public/$S3RES/views views/client"
+  }
+}

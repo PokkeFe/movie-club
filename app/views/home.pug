@@ -1,0 +1,34 @@
+//- home.pug
+extends layouts/layout-menubar
+
+block content
+  div(class='ui inverted container')
+
+    a(class='ui green inverted button fluid massive' href='/ranks') Start Ranking
+
+    div(class='ui inverted divider')
+    //- Creator Card
+    h1(class='ui inverted center aligned header') Created By 
+    div(class='ui inverted centered horizontal card')
+      div(class='image')
+        img(src='https://avatars.githubusercontent.com/u/7218159')
+      div(class='content')
+        p(class='header') Cole Potter
+        div(class='meta')
+          p PokkeFe
+          div(class='ui inverted divider')
+          a(class='ui icon inverted github button' href='https://github.com/PokkeFe')
+            i(class='github icon')
+          a(class='ui icon inverted linkedin button' href='https://www.linkedin.com/in/potter-cole/')
+            i(class='linkedin icon')
+    
+    div(class='ui inverted divider')
+    //- Attributions
+    h1(class='ui inverted center aligned header') Attributions
+    div(class='ui inverted segment')
+
+      h3(class='ui inverted center aligned header') Movie Data
+      img(class='ui fluid centered image attribution-logo' src='/$S3RES/icons/tmdb_logo.svg')
+
+      h3(class='ui inverted center aligned header') Server Host
+      img(class='ui fluid centered image attribution-logo' src='/$S3RES/icons/amazon_logo.svg')

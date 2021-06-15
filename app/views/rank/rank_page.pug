@@ -1,0 +1,39 @@
+//- ranking-hub.pug
+extends ../layouts/layout-menubar.pug
+
+block append scripts
+  script(src='/$S3RES/views/rank/hub_ranked_row.js')
+  script(src='/$S3RES/views/rank/hub_unranked_row.js')
+
+block content
+  //- RANKED
+  div(class='ui container' id='yourRankings' style='display:none')
+    h2(class='ui center aligned icon inverted header')
+      i(class='inverted circular eye outline icon')
+      | My Rankings
+      div(class='sub header') Movies you have previously ranked
+    table(class='ui table inverted unstackable')
+      thead
+        tr
+          th #
+          th Title
+          th Date
+          th Rating
+          th 
+      tbody(id='yourRankingsTbody')
+  
+  //- UNRANKED
+  div(class='ui container' id='unranked' style='display:none')
+    h2(class='ui center aligned icon inverted header')
+      i(class='inverted circular eye outline slash icon')
+      | Unranked
+      div(class='sub header') Movies you have yet to rank
+    table(class='ui table inverted unstackable')
+      thead 
+        tr
+          th Title
+          th Date
+          th 
+      tbody(id='unrankedTbody')
+  
+  script(src='/$S3RES/js/ranking-hub.js')

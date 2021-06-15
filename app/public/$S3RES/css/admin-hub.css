@@ -1,0 +1,5 @@
+@media only screen and (max-width: 480px) {
+    #movieList td:nth-child(2), #movieList th:nth-child(2){
+        display: none;
+    }
+}

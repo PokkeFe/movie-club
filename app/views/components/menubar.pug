@@ -1,0 +1,39 @@
+//- menu bar
+- user = user || {}
+div(class='ui inverted menu')
+  div(class='item')
+    em(data-emoji=':clapper:')
+  div(class='ui simple dropdown item' style='display:none' id='menubarHamburgerItem')
+    i(class='hamburger icon')
+  div(class='inverted menu' id='menubarLeftMenu')
+    a(href='/' class='item') Home 
+    a(href='/ranks' class='item') Rank 
+    a(href='/users' class='item') Users
+    if (user.rank == 'admin')
+      a(href='/admin' class='item') Admin
+  div(class='right menu')
+    div(class='ui simple dropdown item') #{user.username || 'null'}
+      div(class='inverted menu')
+        a(class='item' onclick='logout()') Logout
+  script.
+    if(window.innerWidth <= 480) {
+      let $hamMenu = $('#menubarHamburgerItem')
+      $hamMenu.append($('#menubarLeftMenu'));
+      $hamMenu.css({display: 'block'});
+    }
+
+    function logout() {
+      fetch('/api/auth/logout')
+        .then(res => {
+          console.log(res);
+          if(res.status != 200) throw new Error("Failed to fetch resource.");
+          return res.json();
+        })
+        .then(json => {
+          if(json.success == false) throw new Error(json.error);
+          document.location.href = '/';
+        })
+        .catch(err => {
+          alert(err);
+        })
+    }
