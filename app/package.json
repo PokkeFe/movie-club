@@ -43,7 +43,7 @@
   },
   "scripts": {
     "watch-local": "npm-watch run-local",
-    "run-local": "node ./localserver.js",
+    "run-local": "node ./index.js",
     "watch-client-views": "npm-watch compile-client-views",
     "compile-client-views": "rm public/$S3RES/views/*.js & pug -c --name-after-file -o public/$S3RES/views views/client"
   }

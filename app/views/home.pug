@@ -30,5 +30,14 @@ block content
       h3(class='ui inverted center aligned header') Movie Data
       img(class='ui fluid centered image attribution-logo' src='/$S3RES/icons/tmdb_logo.svg')
 
-      h3(class='ui inverted center aligned header') Server Host
-      img(class='ui fluid centered image attribution-logo' src='/$S3RES/icons/amazon_logo.svg')
+      h3(class='ui inverted center aligned header') Docker
+      style.
+        #docker {
+          filter: invert(1) brightness(0.5) sepia(1) saturate(100) hue-rotate(240deg) brightness(3.5);
+          margin-top: -20px;
+          margin-bottom: -20px;
+          height: 100px;
+        }
+      div(class='ui inverted segment center aligned')
+        //object(id='docker' data='/$S3RES/icons/docker_logo.svg' type="image/svg+xml")
+        img(id='docker' class='ui fluid centered image attribution-logo' src='/$S3RES/icons/docker_logo.svg')

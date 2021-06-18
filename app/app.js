@@ -1,15 +1,16 @@
 const express = require("express");
 const app = express();
-const { dbp_movies } = require('./db/dbhandler');
+const { dbp_users } = require('./db/dbhandler');
 const { getUserID, getUser, authMiddleware, adminAuthMiddleware } = require('./js/auth_methods');
 const cors = require('cors');
 const cookieParser = require('cookie-parser')
 const rateLimit = require("express-rate-limit");
+const fetch = require('node-fetch');
 
 // Setup Rate Limiting
 const limiter = rateLimit({
     windowMs: 10 * 60 * 1000,
-    max: 150
+    max: 500
 }); // 150 requests per 10 minutes
 app.use(limiter);
 
@@ -67,11 +68,27 @@ app.get('/compare', authMiddleware, (req, res) => {
 });
 
 app.get('/users', authMiddleware, (req, res) => {
-    res.render('construction', {user: req.user});
+    res.render('users/user-list', {user: req.user});
 })
 
-app.get('/user/me', authMiddleware, (req, res) => {
-    res.render('construction', {user: req.user});
+app.get('/user', authMiddleware, (req, res) => {
+    if(req.query.id) {
+        console.log("Getting other user's page")
+        dbp_users
+            .then(udb => {
+                return udb.findOne({_id: req.query.id});
+            })
+            .then(doc => {
+                if(!doc) throw new Error("Couldn't find that user");
+                res.render('users/user', {user: req.user, target_user: doc});
+            })
+            .catch(err => {
+                console.log('Error: ', err.message);
+                res.render('error', {header: 'Error!', message: err.message});
+            })
+    } else {
+        res.render('users/user', {user: req.user, target_user: req.user});
+    }
 })
 
 /* -------------------------------------------------------------------------- */

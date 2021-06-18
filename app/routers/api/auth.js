@@ -126,7 +126,8 @@ router.post("/create", (request, response) => {
             console.log(`Hashed Password: ${pwd_hash}`)
             let user = {
                 username: request.body.username,
-                hash: pwd_hash
+                hash: pwd_hash,
+                img: "ghost.fff.000"
             }
             return user_db.insert(user);
         })

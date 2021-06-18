@@ -9,10 +9,12 @@ const { dbp_movies } = require('../db/dbhandler');
 /* --------------------------------- Routers -------------------------------- */
 
 const user_api = require('./api/user')
+const users_api = require('./api/users')
 const admin_api = require('./api/admin')
 const auth_api = require('./api/auth')
 
 router.use('/user', user_api);
+router.use('/users', users_api);
 router.use('/admin', admin_api);
 router.use('/auth', auth_api);
 

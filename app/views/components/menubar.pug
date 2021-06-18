@@ -1,4 +1,7 @@
 //- menu bar
+block append scripts
+  script(src='/$S3RES/views/user_icon.js')
+
 - user = user || {}
 div(class='ui inverted menu')
   div(class='item')
@@ -12,14 +15,30 @@ div(class='ui inverted menu')
     if (user.rank == 'admin')
       a(href='/admin' class='item') Admin
   div(class='right menu')
-    div(class='ui simple dropdown item') #{user.username || 'null'}
+    div(class='ui simple dropdown item')
+      if (user.img != undefined)
+        div(style='width:35px;height:35px;margin-right:5px;border-radius:5px;border:5px solid black' id='menubarIcon')
+          script.
+            {
+              let icon_cont = $("#menubarIcon")
+              let data = "#{user.img}".split('.')
+              let doc_frag = document.createRange().createContextualFragment(userIconTemplate({name: data[0], fgcolor: data[1], bgcolor: data[2], postfix:'menubar'}))
+              icon_cont.append(doc_frag)
+            }
+            
+      | #{user.username || 'null'}
       div(class='inverted menu')
+        a(class='item' onclick='gotoUserPage()') Profile
         a(class='item' onclick='logout()') Logout
   script.
     if(window.innerWidth <= 480) {
       let $hamMenu = $('#menubarHamburgerItem')
       $hamMenu.append($('#menubarLeftMenu'));
       $hamMenu.css({display: 'block'});
+    }
+
+    function gotoUserPage() {
+      document.location.href = '/user'
     }
 
     function logout() {

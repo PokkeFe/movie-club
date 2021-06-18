@@ -1,13 +1,14 @@
 const Datastore = require('nedb-promises');
 const fs = require('fs');
 const AWS = require('aws-sdk');
+const path = require('path');
 
 const DATABASE_BUCKET = "movieclub-databases";
 const DEPLOY_ENV = process.env.deployEnvironment
 const DISABLE_S3_SAVE = process.env.DISABLE_S3_SAVE || false;
 const DISABLE_S3_LOAD = process.env.DISABLE_S3_LOAD || false;
 
-const LOCAL_DB_PATH = process.env.localDBPath || __dirname + '\\local\\';
+const LOCAL_DB_PATH = path.normalize(process.env.localDBPath || __dirname + '/local/');
 
 /* -------------------------------------------------------------------------- */
 /*                               Load DB From S3                              */

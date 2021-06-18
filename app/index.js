@@ -1,5 +1,11 @@
-console.log ("COLD START");
-const serverlessExpress = require('@vendia/serverless-express')
-const app = require('./app')
+require('dotenv').config();
+const app = require('./app');
 
-exports.handler = serverlessExpress({ app })
+
+const PORT = parseInt(process.env.PORT);
+const TMDB_API_KEY = process.env.TMDB_API_KEY;
+
+
+app.listen(PORT, () => {
+    console.log(`App listening on port ${PORT}`);
+})
