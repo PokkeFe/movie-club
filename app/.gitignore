@@ -1,0 +1,10 @@
+# Dotfile
+.*
+!.gitignore
+
+# Node-specific
+package-lock.json
+node_modules
+
+# App-specific
+db/local/*
