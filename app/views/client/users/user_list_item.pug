@@ -1,0 +1,12 @@
+tr(data-id=`${id}`)
+  td(class='user-icon collapsing' id=`tableIcon${id}`)
+    script.
+      (_ => {
+        let icon_cont = $("#tableIcon#{id}")
+        console.log(icon_cont)
+        let data = "#{img}".split('.')
+        let doc_frag = document.createRange().createContextualFragment(userIconTemplate({name: data[0], fgcolor: data[1], bgcolor: data[2], postfix: "ti#{id}"}))
+        icon_cont.append(doc_frag)
+      })()
+
+  td(class='user-name') #{name}

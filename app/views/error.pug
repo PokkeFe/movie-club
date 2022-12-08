@@ -1,0 +1,12 @@
+//- error.pug
+extends layouts/layout-basic.pug
+
+block append body
+  div(class='ui inverted center aligned segment')
+    div(class='ui center aligned inverted container')
+      h2(class='ui center aligned inverted icon header')
+        i(class='bomb icon')
+        | #{header}
+      p #{message}
+    div(class='ui inverted divider')
+    button(class='ui inverted button primary' onclick="document.location.href='/'") Go Home

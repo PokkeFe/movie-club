@@ -1,0 +1,13 @@
+# Dotfile
+.*
+!.gitignore
+
+# Node-specific
+package-lock.json
+node_modules
+
+# App-specific
+db/local/*
+# Ignore compiled views
+public/$S3RES/views/**/*.js
+

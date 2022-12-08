@@ -1,0 +1,59 @@
+body {
+    background-color: #222831;
+}
+
+.mc-nav {
+    margin: 1rem;
+}
+
+.ui.menu.mc-head-nav {
+    margin: 0rem auto;
+    max-width: 500px;
+    background-color: #30475e;
+}
+
+.ui.menu.mc-head-nav>.item {
+    font-weight: 700;
+    color: #ececec;
+}
+
+
+/* TEMP */
+
+body {
+    padding: 1rem;
+}
+
+h1,
+h3 {
+    color: white;
+}
+
+form.ui.form div.field label {
+    color: white;
+}
+
+body.inverted div.divider.inverted {
+    color: white;
+}
+
+#yourRankings,
+#unranked {
+    margin-top: 1rem;
+}
+
+#loginContainer {
+    max-width: 768px;
+    background-color: #30475e;
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+form.ui.inverted.form div.field.inverted input[type=text] {
+    color: white;
+    background-color: #333;
+}
+
+img.ui.image.fluid.attribution-logo {
+    max-width: 20rem;
+}
