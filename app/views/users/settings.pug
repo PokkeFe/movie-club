@@ -1,0 +1,63 @@
+//- settings.pug
+extends ../layouts/layout-menubar.pug
+
+block append styles
+  link(rel='stylesheet' type='text/css' href='/$S3RES/css/settings.css')
+
+block content
+  div(class='ui inverted container' style='margin-bottom:2em')
+    div(class='ui inverted centered header')
+      div(id='userIcon' class='ui image')
+        script.
+          {
+            let icon_cont = $("#userIcon")
+            let data = "#{user.img}".split('.')
+            let doc_frag = document.createRange().createContextualFragment(userIconTemplate({name: data[0], fgcolor: data[1], bgcolor: data[2], postfix:''}))
+            icon_cont.append(doc_frag)
+
+            var defaultIconName = data[0]
+            var defaultFgColor = data[1]
+            var defaultBgColor = data[2]
+          }
+      div(id='userName') #{user.username}
+    div(class='ui inverted divider')
+    h1(class='ui inverted center aligned header') Settings
+    button(id='iconSelectorToggleButton' class='ui inverted center button primary' onclick='openIconSelector()') Open Icon Creator
+    div(id='iconSelector' class='ui fullscreen modal')
+      h1(class='ui center aligned header') Icon Selector
+      div(class='ui container')
+        h2(class='ui center aligned header') Preview
+        - var user_img_data = user.img.split('.')
+        object(id='iconPreview' data=`/$S3RES/icons/profile/${user_img_data[0]}.svg`)
+
+        h2(class='ui center aligned header') Icon
+        div(class='ui centered grid')
+          
+          button(class='ui icon button' data-tab='previous' onclick='showPrevious()' disabled)
+            i(class='angle left icon')
+
+          div(id='iconContainer')
+            - for (var x = 0; x < 10; x++)
+              img
+          
+          button(class='ui icon button' data-tab='next' onclick='showNext()' disabled)
+            i(class='angle right icon')
+
+        
+        - var palette = ["000000", "ffffff", "001219", "005F73", "0A9396", "94D2BD", "E9D8A6", "E9D8A6", "EE9B00", "CA6702", "BB3E03", "AE2012", "9B2226"]
+        h2(class='ui center aligned header') Background Color
+        div(class='icon-color-container' data-colorfor='bg')
+          each color in palette
+            div(class='icon-color-cube' style=`background-color: #${color}` data-color=color)   
+        
+        h2(class='ui center aligned header') Foreground Color
+        div(class='icon-color-container' data-colorfor='fg')
+          each color in palette
+            div(class='icon-color-cube' style=`background-color: #${color}` data-color=color)   
+        
+        p(id='submitStatus')
+        div(class='actions')
+          button(class='ui button primary' onclick='submitIcon()') Submit
+          button(class='ui button secondary' onclick='closeModal()') Cancel
+  
+  script(src='/$S3RES/js/settings.js')

@@ -29,6 +29,7 @@ div(class='ui inverted menu')
       | #{user.username || 'null'}
       div(class='inverted menu')
         a(class='item' onclick='gotoUserPage()') Profile
+        a(class='item' onclick='gotoSettingsPage()') Settings
         a(class='item' onclick='logout()') Logout
   script.
     if(window.innerWidth <= 480) {
@@ -39,6 +40,10 @@ div(class='ui inverted menu')
 
     function gotoUserPage() {
       document.location.href = '/user'
+    }
+
+    function gotoSettingsPage() {
+      document.location.href = '/settings'
     }
 
     function logout() {

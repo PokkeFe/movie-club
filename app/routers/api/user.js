@@ -209,6 +209,56 @@ router.get("/get", (request, response) => {
         });
 })
 
+/* ------------------------------ Set User Image ----------------------------- */
+
+router.post("/icon", (request, response) => {
+    console.log("Requesting user info")
+
+    let icon, fgColor, bgColor;
+    icon = request.body.icon;
+    fgColor = request.body.fgColor;
+    bgColor = request.body.bgColor;
+
+    if(icon == undefined || fgColor == undefined || bgColor == undefined) {
+        response.json({ success: false, error: 'Request body missing info (needs icon, fgColor, bgColor)' });
+        return;
+    }
+
+    let dbEntry = `${icon}.${fgColor}.${bgColor}`
+
+    let user_id, db_users
+
+    getUserID(request)
+        .then(id => {
+            if (id == undefined || id == null) throw new Error("User ID not found.");
+            user_id = id;
+
+            return dbp_users
+        })
+        .then(udb => {
+            db_users = udb;
+            return udb.findOne({_id: user_id})
+        })
+        .then(doc => {
+            if(!doc) throw new Error("Cannot find user with that ID.")
+            return db_users.update({_id: user_id},
+                { $set: { img: dbEntry }},
+                {})
+        })
+        .then(count => {
+            if (count < 1) {
+                throw new Error("Unable to update user icon in database");
+            }
+            console.log("USER: Icon successfully updated.");
+            response.json({ success: true, data: dbEntry });
+            saveDBToS3('users.db');
+        })
+        .catch(err => {
+            console.log("ERROR", err);
+            response.json({ success: false, error: err.message });
+        });
+})
+
 /* -------------------------- Check if user exists -------------------------- */
 
 router.get("/check", (request, response) => {

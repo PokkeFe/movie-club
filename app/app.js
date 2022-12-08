@@ -9,9 +9,9 @@ const fetch = require('node-fetch');
 
 // Setup Rate Limiting
 const limiter = rateLimit({
-    windowMs: 10 * 60 * 1000,
-    max: 500
-}); // 150 requests per 10 minutes
+    windowMs: 10 * 500,
+    max: 1000
+}); // 500 requests per 10 seconds
 app.use(limiter);
 
 // Setup middleware
@@ -89,6 +89,10 @@ app.get('/user', authMiddleware, (req, res) => {
     } else {
         res.render('users/user', {user: req.user, target_user: req.user});
     }
+})
+
+app.get('/settings', authMiddleware, (req, res) => {
+    res.render('users/settings', {user: req.user});
 })
 
 /* -------------------------------------------------------------------------- */
